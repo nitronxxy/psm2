@@ -5,12 +5,11 @@ import java.io.OutputStream;
 
 public class Main {
     public static void main(String args[]) throws Exception{
-        
+
         HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
-       
-        HttpHandler handler = new EmployeeHandler(); 
-        server.createContext("/", handler);
-        
+
+        server.createContext("/employee", new EmployeeHandler());
+
         server.start();
     }
 }

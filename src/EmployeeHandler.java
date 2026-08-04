@@ -22,21 +22,42 @@ public class EmployeeHandler implements HttpHandler {
             sb.append("""
                 <!DOCTYPE html>
                 <html>
+                <head>
+                    <style>
+                    table {
+                        border-collapse: collapse;
+                    }
+
+                    th, td {
+                        border: 1px solid black;
+                        padding: 8px;
+                    }
+                    </style>
+                </head>
                 <body>
                     <h1>Employees</h1>
+                    <table>
+                        <tr>
+                            <th>ID</th>
+                            <th>名前</th>
+                            <th>住所</th>
+                            <th>電話番号</th>
+                            <th>メールアドレス</th>
+                        </tr>
                 """);
 
             for (Employee employee : employees) {
-                sb.append("<h2>");
-                sb.append(employee.getId());
-                sb.append(employee.getName());
-                sb.append(employee.getAddress());
-                sb.append(employee.getPhone());
-                sb.append(employee.getEmail());
+                sb.append("<tr>");
+                sb.append("    <td>"+employee.getId()+"</td>");
+                sb.append("    <td>"+employee.getName()+"</td>");
+                sb.append("    <td>"+employee.getAddress()+"</td>");
+                sb.append("    <td>"+employee.getPhone()+"</td>");
+                sb.append("    <td>"+employee.getEmail()+"</td>");
                 sb.append("</h2>");
             }
 
             sb.append("""
+                    </table>
                 </body>
                 </html>
                 """);
@@ -55,6 +76,7 @@ public class EmployeeHandler implements HttpHandler {
             OutputStream os = exchange.getResponseBody();
             os.write(html.getBytes());
             os.close();
+
         } catch (SQLException e) {
             e.printStackTrace();
         }
